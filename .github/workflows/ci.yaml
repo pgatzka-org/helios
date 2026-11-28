@@ -1,0 +1,8 @@
+name: CI
+run-name: >-
+  ${}
+on:
+  push:
+    branches:
+      - main
+jobs:
