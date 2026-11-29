@@ -1,2 +1,7 @@
+/.idea/
 /.gradle/
 /build/
+/build-logic/.gradle/
+/build-logic/build/
+/domain/build/
+/mcp/build/
