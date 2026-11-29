@@ -5,6 +5,6 @@ plugins {
 sonar {
     properties {
         property("sonar.projectKey", "io.github.pgatzka:helios")
-        property("sonar.organization", "pgatzka")
+        property("sonar.organization", "pgatzka-org")
     }
 }
