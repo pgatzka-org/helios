@@ -5,5 +5,4 @@ public class Application {
     String helloWorld() {
         return "Hello World!";
     }
-
 }

@@ -1,8 +1,8 @@
 package io.github.pgatzka.helios;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 class ApplicationTest {
 
@@ -11,5 +11,4 @@ class ApplicationTest {
         Application application = new Application();
         assertEquals("Hello World!", application.helloWorld());
     }
-
 }
