@@ -37,6 +37,7 @@ tasks {
 
 spotless {
     java {
+        target("src/*/java/**/*.java")
         removeUnusedImports()
         palantirJavaFormat("2.103.0")
         formatAnnotations()

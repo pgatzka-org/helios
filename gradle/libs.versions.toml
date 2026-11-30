@@ -1,13 +1,50 @@
 [versions]
+spring-boot = "4.1.3"
 
 [plugins]
 org-sonarqube = { id = "org.sonarqube", version = "7.6.0.18749" }
+org-springframework-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+io-spring-dependency-management = { id = "io.spring.dependency-management", version = "1.1.7" }
+com-diffplug-spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
+io-freefair-lombok = { id = "io.freefair.lombok", version = "9.8.3" }
 
 [libraries]
-com-diffplug-spotless-com-diffplug-spotless-gradle-plugin = { group = "com.diffplug.spotless", name = "com.diffplug.spotless.gradle.plugin", version = "8.12.0" }
-io-freefair-lombok-io-freefair-lombok-gradle-plugin = { group = "io.freefair.lombok", name = "io.freefair.lombok.gradle.plugin", version = "9.8.3"}
-org-junit-junit-bom = { group = "org.junit", name = "junit-bom", version = "6.1.3"}
-org-junit-jupiter-junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
+org-springframework-boot-spring-boot-dependencies = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
+org-testcontainers-testcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql" }
+org-flywaydb-flyway-core = { group = "org.flywaydb", name = "flyway-core" }
+org-jooq-jooq-codegen = { group = "org.jooq", name = "jooq-codegen" }
+org-flywaydb-flyway-database-postgresql = { group = "org.flywaydb", name = "flyway-database-postgresql" }
+org-postgresql-postgresql = { group = "org.postgresql", name = "postgresql" }
+
+org-springframework-boot-spring-boot-starter-jooq = { group = "org.springframework.boot", name = "spring-boot-starter-jooq" }
 org-junit-platform-junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+org-springframework-boot-spring-boot-docker-compose = { group = "org.springframework.boot", name = "spring-boot-docker-compose" }
+org-springframework-boot-spring-boot-starter-jooq-test = { group = "org.springframework.boot", name = "spring-boot-starter-jooq-test" }
+
+org-springframework-boot-spring-boot-starter-flyway = { group = "org.springframework.boot", name = "spring-boot-starter-flyway" }
+org-springframework-boot-spring-boot-starter-flyway-test = { group = "org.springframework.boot", name = "spring-boot-starter-flyway-test" }
+org-springframework-boot-spring-boot-testcontainers = { group = "org.springframework.boot", name = "spring-boot-testcontainers" }
+org-testcontainers-testcontainers-junit-jupiter = { group = "org.testcontainers", name = "testcontainers-junit-jupiter" }
+
+org-mockito-mockito-core = { group = "org.mockito", name = "mockito-core"}
 
 [bundles]
+domain-implementation = [
+    "org-springframework-boot-spring-boot-starter-jooq"
+]
+domain-testImplementation = [
+    "org-springframework-boot-spring-boot-starter-jooq-test",
+    "org-testcontainers-testcontainers-postgresql",
+    "org-springframework-boot-spring-boot-testcontainers"
+]
+domain-developmentOnly = [
+    "org-springframework-boot-spring-boot-docker-compose"
+]
+domain-runtimeOnly = [
+    "org-postgresql-postgresql",
+    "org-flywaydb-flyway-database-postgresql",
+    "org-springframework-boot-spring-boot-starter-flyway"
+]
+domain-testRuntimeOnly = [
+    "org-junit-platform-junit-platform-launcher"
+]
