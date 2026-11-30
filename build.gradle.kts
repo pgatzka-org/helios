@@ -1,4 +1,5 @@
 plugins {
+    id("helios.java") apply false
     alias(libs.plugins.org.sonarqube)
 }
 

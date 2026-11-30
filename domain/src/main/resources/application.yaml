@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: helios-domain
+  docker:
+    compose:
+      enabled: false
+  main:
+    banner-mode: off
+logging:
+  level:
+    root: warn
+    io.github.pgatzka.helios: info

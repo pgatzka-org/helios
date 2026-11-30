@@ -1,0 +1,6 @@
+#!/bin/sh
+
+./gradlew spotlessCheck --quiet || {
+    echo "Formatting violations found. Run './gradlew spotlessApply', re-stage, and commit again."
+    exit 1
+}

@@ -1,14 +1,23 @@
 package io.github.pgatzka.helios;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
+import io.github.pgatzka.helios.test.configuration.TestcontainersConfiguration;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Import;
 
+@Import(TestcontainersConfiguration.class)
+@SpringBootTest
 class ApplicationTest {
 
+    @Autowired
+    private ApplicationContext context;
+
     @Test
-    void testHelloWorld() {
-        Application application = new Application();
-        assertEquals("Hello World!", application.helloWorld());
+    void contextLoads() {
+        assertNotNull(context);
     }
 }

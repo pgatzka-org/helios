@@ -37,6 +37,7 @@ tasks {
 
 spotless {
     java {
+        targetExclude(fileTree(layout.buildDirectory) { include("**/*.java") })
         removeUnusedImports()
         palantirJavaFormat("2.103.0")
         formatAnnotations()
