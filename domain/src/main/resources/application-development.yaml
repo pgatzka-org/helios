@@ -6,3 +6,11 @@ logging:
   level:
     root: info
     io.github.pgatzka.helios: debug
+helios:
+  info-sources:
+    helios:
+      jdbc-url: jdbc:postgresql://localhost:5432/helios
+      username: helios
+      password: helios
+      data-source-properties:
+        active: true

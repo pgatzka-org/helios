@@ -9,4 +9,6 @@ spring:
 logging:
   level:
     root: warn
+    org.jooq.Constants: warn
+    org.jooq.impl.DefaultExecuteContext.logVersionSupport: warn
     io.github.pgatzka.helios: info
