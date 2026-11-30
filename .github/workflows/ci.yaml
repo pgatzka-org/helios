@@ -59,6 +59,7 @@ jobs:
         with:
           path: '**/build/test.log'
       - name: Analyze with Sonar
+        if: github.actor != 'dependabot[bot]'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
