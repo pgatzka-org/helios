@@ -1,11 +1,13 @@
 package io.github.pgatzka.helios.domain.core;
 
-import org.jooq.Condition;
+import java.util.List;
 import org.jooq.DSLContext;
 import org.jooq.Table;
 import org.jooq.UpdatableRecord;
 
-public abstract class DataWriteService<R extends UpdatableRecord<R>, DRO extends DataReadObject, DWO extends DataWriteObject> extends DataReadService<R, DRO> {
+public abstract class DataWriteService<
+                R extends UpdatableRecord<R>, DRO extends DataReadObject, DWO extends DataWriteObject>
+        extends DataReadService<R, DRO> {
 
     protected DataWriteService(DSLContext dsl, Table<R> table) {
         super(dsl, table);
@@ -23,8 +25,11 @@ public abstract class DataWriteService<R extends UpdatableRecord<R>, DRO extends
         return toDRO(record);
     }
 
+    public void upsertAll(List<? extends DWO> items) {
+        items.forEach(this::upsert);
+    }
+
     protected abstract void create(DWO object, R record);
 
     protected abstract void update(DWO object, R record);
-
 }

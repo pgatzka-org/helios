@@ -1,17 +1,18 @@
 package io.github.pgatzka.helios.domain.core;
 
 import io.github.pgatzka.helios.exception.DomainException;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.jooq.*;
 import org.jooq.impl.DSL;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
-public abstract class DataReadService<R extends TableRecord<R>, DRO extends DataReadObject> implements RecordMapper<R, DRO> {
+public abstract class DataReadService<R extends TableRecord<R>, DRO extends DataReadObject>
+        implements RecordMapper<R, DRO> {
 
     protected final DSLContext dsl;
 
@@ -26,7 +27,11 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
     }
 
     public List<DRO> findAll(Condition... conditions) {
-        return dsl.fetch(table, conditions).map(this);
+        return toDROs(findAllRecords(conditions));
+    }
+
+    protected List<R> findAllRecords(Condition... conditions) {
+        return dsl.fetch(table, conditions);
     }
 
     public List<DRO> findAll() {
@@ -46,10 +51,16 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
     }
 
     protected R getRecordById(long id) {
-        return findRecordById(id).orElseThrow(() -> new DomainException("Could not find record with id " + id + " on table " + table.getName()));
+        return findRecordById(id)
+                .orElseThrow(() ->
+                        new DomainException("Could not find record with id " + id + " on table " + table.getName()));
     }
 
     protected abstract DRO toDRO(R record);
+
+    protected List<DRO> toDROs(Collection<R> record) {
+        return record.stream().map(this::toDRO).toList();
+    }
 
     @Override
     public final DRO map(R record) {
@@ -60,5 +71,4 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
     public final DRO apply(R record) {
         return RecordMapper.super.apply(record);
     }
-
 }

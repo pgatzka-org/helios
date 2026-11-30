@@ -6,6 +6,9 @@ spring:
       enabled: false
   main:
     banner-mode: off
+  batch:
+    jdbc:
+      initialize-schema: always
 logging:
   level:
     root: warn

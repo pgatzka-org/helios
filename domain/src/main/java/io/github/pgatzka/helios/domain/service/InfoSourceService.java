@@ -1,15 +1,14 @@
 package io.github.pgatzka.helios.domain.service;
 
+import static io.github.pgatzka.helios.jooq.Tables.INFO_SOURCE;
+
 import io.github.pgatzka.helios.domain.core.DataWriteService;
 import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.jooq.tables.records.InfoSourceRecord;
+import java.util.Optional;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
-import static io.github.pgatzka.helios.jooq.Tables.INFO_SOURCE;
 
 @Service
 public class InfoSourceService extends DataWriteService<InfoSourceRecord, InfoSourceDRO, InfoSourceDWO> {
@@ -34,8 +33,7 @@ public class InfoSourceService extends DataWriteService<InfoSourceRecord, InfoSo
         record.setActive(object.active());
     }
 
-    public Optional<InfoSourceDRO> findByName(String name){
+    public Optional<InfoSourceDRO> findByName(String name) {
         return find(INFO_SOURCE.NAME.eq(name));
     }
-
 }
