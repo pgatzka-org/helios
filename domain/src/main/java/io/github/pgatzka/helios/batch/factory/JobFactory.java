@@ -3,6 +3,7 @@ package io.github.pgatzka.helios.batch.factory;
 import com.zaxxer.hikari.HikariDataSource;
 import io.github.pgatzka.helios.DataSourceRegistry;
 import io.github.pgatzka.helios.batch.core.InfoSourceProvider;
+import io.github.pgatzka.helios.batch.decider.ActiveInfoSourcePresentDecider;
 import io.github.pgatzka.helios.domain.service.InfoSourceService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +14,7 @@ import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.job.flow.Flow;
 import org.springframework.batch.core.job.parameters.RunIdIncrementer;
 import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.Step;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -29,12 +31,17 @@ public class JobFactory {
 
     private final DataSourceRegistry dataSourceRegistry;
 
-    @Bean
+    private final ActiveInfoSourcePresentDecider activeInfoSourcePresentDecider;
+
+    private final Step infoSourceSyncStep;
+
     public Job loadJob() {
         return new JobBuilder("loadJob", jobRepository)
-                .start(loadJobFlow())
-                .end()
                 .incrementer(new RunIdIncrementer())
+                .start(infoSourceSyncStep)
+                .next(activeInfoSourcePresentDecider).on("CONTINUE").to(loadJobFlow())
+                .from(activeInfoSourcePresentDecider).on("STOP").end()
+                .end()
                 .build();
     }
 

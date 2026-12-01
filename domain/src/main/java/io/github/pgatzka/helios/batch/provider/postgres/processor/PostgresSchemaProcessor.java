@@ -1,8 +1,8 @@
-package io.github.pgatzka.helios.batch.provider.postgres;
+package io.github.pgatzka.helios.batch.provider.postgres.processor;
 
 import io.github.pgatzka.helios.batch.row.SchemaRow;
-import io.github.pgatzka.helios.domain.dwo.SchemaDWO;
-import io.github.pgatzka.helios.domain.service.SchemaService;
+import io.github.pgatzka.helios.domain.dwo.SchemaInfoDWO;
+import io.github.pgatzka.helios.domain.service.SchemaInfoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
@@ -17,17 +17,17 @@ import org.springframework.stereotype.Component;
 @Component
 @StepScope
 @RequiredArgsConstructor
-public class PostgresSchemaProcessor implements ItemProcessor<SchemaRow, SchemaDWO>, StepExecutionListener {
+public class PostgresSchemaProcessor implements ItemProcessor<SchemaRow, SchemaInfoDWO>, StepExecutionListener {
 
-    private final SchemaService schemaService;
+    private final SchemaInfoService schemaInfoService;
 
     private @Value("#{stepExecutionContext['infoSourceId']}") long infoSourceId;
 
     @Override
-    public @Nullable SchemaDWO process(@NonNull SchemaRow item) throws Exception {
-        return schemaService
-                .findByNameAndInfoSourceId(item.name(), infoSourceId)
-                .map(SchemaDWO::update)
-                .orElseGet(() -> new SchemaDWO(null, null, item.name(), infoSourceId));
+    public @Nullable SchemaInfoDWO process(@NonNull SchemaRow item) throws Exception {
+        return schemaInfoService
+                .findByInfoSourceIdAndName(infoSourceId, item.name())
+                .map(SchemaInfoDWO::update)
+                .orElseGet(() -> new SchemaInfoDWO(null, null, item.name(), infoSourceId));
     }
 }

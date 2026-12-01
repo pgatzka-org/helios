@@ -26,6 +26,10 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
         this.idField = Objects.requireNonNull(table.field("id", Long.class), "Could not find the default id field");
     }
 
+    public int count(Condition... conditions) {
+        return dsl.fetchCount(table, conditions);
+    }
+
     public List<DRO> findAll(Condition... conditions) {
         return toDROs(findAllRecords(conditions));
     }

@@ -1,3 +1,3 @@
-SELECT TRIM(schema_name) AS name
-FROM information_schema.schemata
-ORDER BY schema_name;
+SELECT TRIM(schemata.schema_name) AS name
+FROM information_schema.schemata schemata
+ORDER BY schemata.schema_name;

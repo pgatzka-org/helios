@@ -1,17 +1,21 @@
 package io.github.pgatzka.helios.batch.row.mapper;
 
+import io.github.pgatzka.helios.batch.core.ExtendedRowMapper;
 import io.github.pgatzka.helios.batch.row.SchemaRow;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import org.jspecify.annotations.NonNull;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Objects;
+
 @Component
-public class SchemaRowMapper implements RowMapper<SchemaRow> {
+public class SchemaRowMapper extends ExtendedRowMapper<SchemaRow> {
 
     @Override
     public SchemaRow mapRow(@NonNull ResultSet rs, int rowNum) throws SQLException {
-        return new SchemaRow(rs.getString("name"));
+        return new SchemaRow(
+                Objects.requireNonNull(getString("name", rs), "'name' must not be null")
+        );
     }
 }

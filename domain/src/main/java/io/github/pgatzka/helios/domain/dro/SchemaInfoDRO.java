@@ -4,5 +4,5 @@ import io.github.pgatzka.helios.domain.core.DataReadObject;
 import java.util.UUID;
 import org.jspecify.annotations.NonNull;
 
-public record SchemaDRO(long id, @NonNull UUID key, @NonNull String name, long infoSourceId)
+public record SchemaInfoDRO(long id, @NonNull UUID key, @NonNull String name, long infoSourceId)
         implements DataReadObject {}
