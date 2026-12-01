@@ -1,4 +1,4 @@
-package io.github.pgatzka.helios.batch.tasklet;
+package io.github.pgatzka.helios.service;
 
 import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
@@ -9,26 +9,20 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
-import org.springframework.batch.core.scope.context.ChunkContext;
-import org.springframework.batch.core.step.StepContribution;
-import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.infrastructure.repeat.RepeatStatus;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
-@Component
+@Service
 @RequiredArgsConstructor
-public class InfoSourceSyncTasklet implements Tasklet {
+public class InfoSourceSyncService {
 
     private final HeliosProperties properties;
 
     private final InfoSourceService infoSourceService;
 
-    @Override
-    public @Nullable RepeatStatus execute(@NonNull StepContribution contribution, @NonNull ChunkContext chunkContext)
-            throws Exception {
+    @Transactional
+    public void sync() {
         log.info("Syncing info sources");
 
         Map<String, Boolean> desired = properties.getInfoSources().entrySet().stream()
@@ -54,7 +48,6 @@ public class InfoSourceSyncTasklet implements Tasklet {
             log.info("Creating info source '{}' as {}", name, label(active));
             infoSourceService.upsert(new InfoSourceDWO(null, null, name, active));
         });
-        return RepeatStatus.FINISHED;
     }
 
     private static String label(boolean active) {

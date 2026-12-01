@@ -6,6 +6,7 @@ import io.github.pgatzka.helios.domain.core.DataWriteService;
 import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.jooq.tables.records.InfoSourceRecord;
+import java.util.List;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,7 @@ public class InfoSourceService extends DataWriteService<InfoSourceRecord, InfoSo
         record.setActive(object.active());
     }
 
-    public int countByActive() {
-        return count(INFO_SOURCE.ACTIVE.eq(true));
+    public List<InfoSourceDRO> findAllActive() {
+        return findAll(INFO_SOURCE.ACTIVE.eq(true));
     }
 }

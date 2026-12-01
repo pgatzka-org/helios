@@ -15,3 +15,10 @@ helios:
         password: helios
         driver-class-name: org.postgresql.Driver
       active: true
+    helios2:
+      config:
+        jdbc-url: jdbc:postgresql://localhost:5432/helios
+        username: helios
+        password: helios
+        driver-class-name: org.postgresql.Driver
+      active: false
