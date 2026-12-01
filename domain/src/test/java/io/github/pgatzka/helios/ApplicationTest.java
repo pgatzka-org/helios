@@ -1,6 +1,6 @@
 package io.github.pgatzka.helios;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import io.github.pgatzka.helios.test.configuration.TestcontainersConfiguration;
 import org.junit.jupiter.api.Test;

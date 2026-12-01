@@ -1,0 +1,56 @@
+package io.github.pgatzka.helios.service;
+
+import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
+import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
+import io.github.pgatzka.helios.domain.service.InfoSourceService;
+import io.github.pgatzka.helios.properties.HeliosProperties;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class InfoSourceSyncService {
+
+    private final HeliosProperties properties;
+
+    private final InfoSourceService infoSourceService;
+
+    @Transactional
+    public void sync() {
+        log.info("Syncing info sources");
+
+        Map<String, Boolean> desired = properties.getInfoSources().entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().active()));
+
+        Map<String, InfoSourceDRO> existing = infoSourceService.findAll().stream()
+                .collect(Collectors.toMap(InfoSourceDRO::name, Function.identity()));
+
+        existing.forEach((name, source) -> {
+            boolean active = desired.getOrDefault(name, false);
+            if (source.active() == active) {
+                log.info("Info source '{}' stays {}", name, label(active));
+                return;
+            }
+            log.info("Switching info source '{}' to {}", name, label(active));
+            infoSourceService.upsert(InfoSourceDWO.update(source, active));
+        });
+
+        desired.forEach((name, active) -> {
+            if (existing.containsKey(name)) {
+                return;
+            }
+            log.info("Creating info source '{}' as {}", name, label(active));
+            infoSourceService.upsert(new InfoSourceDWO(null, null, name, active));
+        });
+    }
+
+    private static String label(boolean active) {
+        return active ? "active" : "inactive";
+    }
+}

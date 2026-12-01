@@ -49,4 +49,9 @@ tasks {
         }
         systemProperty("spring.profiles.active", "test")
     }
+    jacocoTestReport {
+        classDirectories.setFrom(sourceSets.main.get().output.asFileTree.matching {
+            exclude("io/github/pgatzka/helios/jooq/**")
+        })
+    }
 }
