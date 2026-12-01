@@ -25,5 +25,4 @@ public class ActiveInfoSourcePresentDecider implements JobExecutionDecider {
         }
         return new FlowExecutionStatus(activeCount > 0 ? "CONTINUE" : "STOP");
     }
-
 }

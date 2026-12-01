@@ -27,5 +27,4 @@ public class WriterConfiguration {
     ItemWriter<ColumnInfoDWO> columnWriter(ColumnInfoService columnInfoService) {
         return chunk -> columnInfoService.upsertAll(chunk.getItems());
     }
-
 }

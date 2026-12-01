@@ -5,6 +5,9 @@ import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.domain.service.InfoSourceService;
 import io.github.pgatzka.helios.properties.HeliosProperties;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
@@ -14,10 +17,6 @@ import org.springframework.batch.core.step.StepContribution;
 import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 import org.springframework.stereotype.Component;
-
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -29,7 +28,8 @@ public class InfoSourceSyncTasklet implements Tasklet {
     private final InfoSourceService infoSourceService;
 
     @Override
-    public @Nullable RepeatStatus execute(@NonNull StepContribution contribution, @NonNull ChunkContext chunkContext) throws Exception {
+    public @Nullable RepeatStatus execute(@NonNull StepContribution contribution, @NonNull ChunkContext chunkContext)
+            throws Exception {
         log.info("Syncing info sources");
 
         Map<String, Boolean> desired = properties.getInfoSources().entrySet().stream()

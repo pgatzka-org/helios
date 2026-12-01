@@ -52,8 +52,7 @@ public class PostgresProvider implements InfoSourceProvider {
 
     @Override
     public Flow buildFlow(FlowBuilder<Flow> builder, InfoSourceDRO infoSource) {
-        return builder
-                .next(loadSchemasStep(infoSource))
+        return builder.next(loadSchemasStep(infoSource))
                 .next(loadTablesStep(infoSource))
                 .next(loadColumnsStep(infoSource))
                 .build();
@@ -88,5 +87,4 @@ public class PostgresProvider implements InfoSourceProvider {
                 .writer(columnWriter)
                 .build();
     }
-
 }

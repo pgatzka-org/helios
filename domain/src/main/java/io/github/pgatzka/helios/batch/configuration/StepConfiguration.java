@@ -12,9 +12,6 @@ public class StepConfiguration {
 
     @Bean
     Step infoSourceSyncStep(JobRepository jobRepository, InfoSourceSyncTasklet infoSourceSyncTasklet) {
-        return new StepBuilder(jobRepository)
-                .tasklet(infoSourceSyncTasklet)
-                .build();
+        return new StepBuilder(jobRepository).tasklet(infoSourceSyncTasklet).build();
     }
-
 }

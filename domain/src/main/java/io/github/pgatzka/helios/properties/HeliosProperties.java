@@ -11,5 +11,4 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class HeliosProperties {
 
     private final Map<String, HikariConfig> infoSources = new LinkedHashMap<>();
-
 }

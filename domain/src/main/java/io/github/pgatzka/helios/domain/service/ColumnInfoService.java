@@ -1,17 +1,15 @@
 package io.github.pgatzka.helios.domain.service;
 
+import static io.github.pgatzka.helios.jooq.Tables.COLUMN_INFO;
+
 import io.github.pgatzka.helios.domain.core.DataWriteService;
 import io.github.pgatzka.helios.domain.dro.ColumnInfoDRO;
 import io.github.pgatzka.helios.domain.dwo.ColumnInfoDWO;
 import io.github.pgatzka.helios.jooq.tables.records.ColumnInfoRecord;
-import org.apache.logging.log4j.util.Lazy;
+import java.util.Optional;
 import org.jooq.DSLContext;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
-import static io.github.pgatzka.helios.jooq.Tables.COLUMN_INFO;
 
 @Service
 public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, ColumnInfoDRO, ColumnInfoDWO> {
@@ -48,12 +46,10 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
                 record.getType(),
                 record.getNullable(),
                 record.getPrecision(),
-                record.getLength()
-        );
+                record.getLength());
     }
 
     public Optional<ColumnInfoDRO> findByTableInfoIdAndName(long tableInfoId, @NonNull String name) {
         return find(COLUMN_INFO.TABLE_INFO_ID.eq(tableInfoId), COLUMN_INFO.NAME.eq(name));
     }
 }
-

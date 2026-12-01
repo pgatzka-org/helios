@@ -7,8 +7,6 @@ import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.jooq.tables.records.InfoSourceRecord;
 import java.util.Optional;
-
-import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Service;
 

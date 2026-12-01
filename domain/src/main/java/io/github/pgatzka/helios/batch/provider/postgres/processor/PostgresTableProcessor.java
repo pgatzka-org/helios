@@ -28,10 +28,12 @@ public class PostgresTableProcessor implements ItemProcessor<TableRow, TableInfo
 
     @Override
     public @Nullable TableInfoDWO process(@NonNull TableRow item) throws Exception {
-        SchemaInfoDRO schema = schemaInfoService.findByInfoSourceIdAndName(infoSourceId, item.schemaName()).orElseThrow(() -> new SchemaNotFoundException(infoSourceId, item.schemaName()));
-        return tableInfoService.findBySchemaInfoIdAndName(schema.id(), item.name())
+        SchemaInfoDRO schema = schemaInfoService
+                .findByInfoSourceIdAndName(infoSourceId, item.schemaName())
+                .orElseThrow(() -> new SchemaNotFoundException(infoSourceId, item.schemaName()));
+        return tableInfoService
+                .findBySchemaInfoIdAndName(schema.id(), item.name())
                 .map(TableInfoDWO::update)
                 .orElseGet(() -> new TableInfoDWO(null, null, item.name(), schema.id()));
     }
-
 }

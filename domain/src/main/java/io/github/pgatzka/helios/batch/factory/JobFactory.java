@@ -15,7 +15,6 @@ import org.springframework.batch.core.job.flow.Flow;
 import org.springframework.batch.core.job.parameters.RunIdIncrementer;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Slf4j
@@ -39,8 +38,12 @@ public class JobFactory {
         return new JobBuilder("loadJob", jobRepository)
                 .incrementer(new RunIdIncrementer())
                 .start(infoSourceSyncStep)
-                .next(activeInfoSourcePresentDecider).on("CONTINUE").to(loadJobFlow())
-                .from(activeInfoSourcePresentDecider).on("STOP").end()
+                .next(activeInfoSourcePresentDecider)
+                .on("CONTINUE")
+                .to(loadJobFlow())
+                .from(activeInfoSourcePresentDecider)
+                .on("STOP")
+                .end()
                 .end()
                 .build();
     }

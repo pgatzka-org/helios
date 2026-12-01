@@ -1,15 +1,14 @@
 package io.github.pgatzka.helios.domain.service;
 
+import static io.github.pgatzka.helios.jooq.Tables.SCHEMA_INFO;
+
 import io.github.pgatzka.helios.domain.core.DataWriteService;
 import io.github.pgatzka.helios.domain.dro.SchemaInfoDRO;
 import io.github.pgatzka.helios.domain.dwo.SchemaInfoDWO;
 import io.github.pgatzka.helios.jooq.tables.records.SchemaInfoRecord;
+import java.util.Optional;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
-import static io.github.pgatzka.helios.jooq.Tables.SCHEMA_INFO;
 
 @Service
 public class SchemaInfoService extends DataWriteService<SchemaInfoRecord, SchemaInfoDRO, SchemaInfoDWO> {
@@ -25,8 +24,7 @@ public class SchemaInfoService extends DataWriteService<SchemaInfoRecord, Schema
     }
 
     @Override
-    protected void update(SchemaInfoDWO object, SchemaInfoRecord record) {
-    }
+    protected void update(SchemaInfoDWO object, SchemaInfoRecord record) {}
 
     @Override
     protected SchemaInfoDRO toDRO(SchemaInfoRecord record) {

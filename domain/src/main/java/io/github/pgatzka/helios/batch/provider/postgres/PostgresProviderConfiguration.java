@@ -8,6 +8,8 @@ import io.github.pgatzka.helios.batch.row.TableRow;
 import io.github.pgatzka.helios.batch.row.mapper.ColumnRowMapper;
 import io.github.pgatzka.helios.batch.row.mapper.SchemaRowMapper;
 import io.github.pgatzka.helios.batch.row.mapper.TableRowMapper;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.infrastructure.item.database.JdbcCursorItemReader;
 import org.springframework.batch.infrastructure.item.database.builder.JdbcCursorItemReaderBuilder;
@@ -15,9 +17,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 @Configuration
 public class PostgresProviderConfiguration {
@@ -78,6 +77,4 @@ public class PostgresProviderConfiguration {
                 .dataSource(dataSource)
                 .build();
     }
-
-
 }

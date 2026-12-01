@@ -2,17 +2,27 @@ package io.github.pgatzka.helios.domain.dwo;
 
 import io.github.pgatzka.helios.domain.core.DataWriteObject;
 import io.github.pgatzka.helios.domain.dro.ColumnInfoDRO;
+import java.util.UUID;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.UUID;
-
 public record ColumnInfoDWO(
-        @Nullable Long id, @Nullable UUID key, @NonNull String name, long tableInfoId, @NonNull String type,
+        @Nullable Long id,
+        @Nullable UUID key,
+        @NonNull String name,
+        long tableInfoId,
+        @NonNull String type,
         boolean nullable,
-        @Nullable Integer precision, @Nullable Integer length) implements DataWriteObject {
+        @Nullable Integer precision,
+        @Nullable Integer length)
+        implements DataWriteObject {
 
-    public static ColumnInfoDWO update(@NonNull ColumnInfoDRO dro, @NonNull String type, boolean nullable, @Nullable Integer precision, @Nullable Integer length) {
+    public static ColumnInfoDWO update(
+            @NonNull ColumnInfoDRO dro,
+            @NonNull String type,
+            boolean nullable,
+            @Nullable Integer precision,
+            @Nullable Integer length) {
         return new ColumnInfoDWO(dro.id(), dro.key(), dro.name(), dro.tableInfoId(), type, nullable, precision, length);
     }
 }
