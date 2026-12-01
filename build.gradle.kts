@@ -7,5 +7,6 @@ sonar {
     properties {
         property("sonar.projectKey", "io.github.pgatzka:helios")
         property("sonar.organization", "pgatzka-org")
+        property("sonar.coverage.exclusions", "**/io/github/pgatzka/helios/jooq/**")
     }
 }
