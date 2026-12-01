@@ -44,7 +44,7 @@ import org.springframework.test.annotation.DirtiesContext;
  * tests change between runs, and the assertions read the resulting catalog.
  *
  * <p>A run is triggered the same way the application triggers it on startup, through
- * {@link ScheduleConfiguration#onApplicationReadyEvent()}.
+ * {@link ScheduleConfiguration#load()}.
  */
 @SpringBootTest
 @Import({TestcontainersConfiguration.class, InfoSourcesTestConfiguration.class})
@@ -627,7 +627,7 @@ class LoadJobIntegrationTest {
     // ---------------------------------------------------------------------------------------------------------
 
     private void runLoadJob() throws Exception {
-        scheduleConfiguration.onApplicationReadyEvent();
+        scheduleConfiguration.load();
     }
 
     private InfoSourceDRO infoSource(String name) {

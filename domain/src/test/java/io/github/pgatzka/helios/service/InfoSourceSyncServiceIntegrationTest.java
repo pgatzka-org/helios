@@ -7,6 +7,7 @@ import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.properties.HeliosProperties;
 import io.github.pgatzka.helios.properties.InfoSourceProperties;
 import io.github.pgatzka.helios.test.support.AbstractCatalogIntegrationTest;
+import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -100,7 +101,7 @@ class InfoSourceSyncServiceIntegrationTest extends AbstractCatalogIntegrationTes
     }
 
     private void configure(String name, boolean active) {
-        properties.getInfoSources().put(name, new InfoSourceProperties(null, active));
+        properties.getInfoSources().put(name, new InfoSourceProperties(null, active, Duration.ofHours(1)));
     }
 
     private void sync() {

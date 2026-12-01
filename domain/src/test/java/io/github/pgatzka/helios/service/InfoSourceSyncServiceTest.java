@@ -11,6 +11,7 @@ import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.domain.service.InfoSourceService;
 import io.github.pgatzka.helios.properties.HeliosProperties;
 import io.github.pgatzka.helios.properties.InfoSourceProperties;
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -183,7 +184,7 @@ class InfoSourceSyncServiceTest {
     }
 
     private void configure(String name, boolean active) {
-        properties.getInfoSources().put(name, new InfoSourceProperties(null, active));
+        properties.getInfoSources().put(name, new InfoSourceProperties(null, active, Duration.ofHours(1)));
     }
 
     private static InfoSourceDRO existing(long id, String name, boolean active) {

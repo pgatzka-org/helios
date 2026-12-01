@@ -8,17 +8,12 @@ logging:
     io.github.pgatzka.helios: debug
 helios:
   info-sources:
-    helios:
+    sample-postgres:
       config:
-        jdbc-url: jdbc:postgresql://localhost:5432/helios
-        username: helios
-        password: helios
+        jdbc-url: jdbc:postgresql://localhost:24501/postgres
+        username: postgres
+        password: postgres
         driver-class-name: org.postgresql.Driver
+        read-only: true
+        pool-name: sample-postgres-ro
       active: true
-    helios2:
-      config:
-        jdbc-url: jdbc:postgresql://localhost:5432/helios
-        username: helios
-        password: helios
-        driver-class-name: org.postgresql.Driver
-      active: false

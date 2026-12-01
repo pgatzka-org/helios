@@ -7,6 +7,7 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import io.github.pgatzka.helios.properties.HeliosProperties;
 import io.github.pgatzka.helios.properties.InfoSourceProperties;
+import java.time.Duration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,9 @@ class DataSourceRegistryTest {
 
     @Test
     void createsDataSourceForActiveInfoSource() {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
 
         HikariDataSource dataSource = registry.get("alpha");
@@ -37,7 +40,9 @@ class DataSourceRegistryTest {
 
     @Test
     void returnsTheSameDataSourceOnEveryLookup() {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
 
         assertThat(registry.get("alpha")).isSameAs(registry.get("alpha"));
@@ -45,8 +50,12 @@ class DataSourceRegistryTest {
 
     @Test
     void keepsDataSourcesOfDifferentInfoSourcesApart() {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
-        properties.getInfoSources().put("beta", new InfoSourceProperties(offlineConfig("beta"), true));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
+        properties
+                .getInfoSources()
+                .put("beta", new InfoSourceProperties(offlineConfig("beta"), true, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
 
         assertThat(registry.get("alpha")).isNotSameAs(registry.get("beta"));
@@ -56,8 +65,12 @@ class DataSourceRegistryTest {
 
     @Test
     void doesNotCreateDataSourceForInactiveInfoSource() {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
-        properties.getInfoSources().put("gamma", new InfoSourceProperties(offlineConfig("gamma"), false));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
+        properties
+                .getInfoSources()
+                .put("gamma", new InfoSourceProperties(offlineConfig("gamma"), false, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
 
         assertThatIllegalStateException()
@@ -68,7 +81,7 @@ class DataSourceRegistryTest {
     /** The config of an inactive source must never be touched, so an unusable one is fine. */
     @Test
     void ignoresConfigOfInactiveInfoSource() {
-        properties.getInfoSources().put("gamma", new InfoSourceProperties(null, false));
+        properties.getInfoSources().put("gamma", new InfoSourceProperties(null, false, Duration.ofHours(1)));
 
         registry = new DataSourceRegistry(properties);
 
@@ -86,7 +99,9 @@ class DataSourceRegistryTest {
 
     @Test
     void lookupIsCaseSensitive() {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
 
         assertThatIllegalStateException().isThrownBy(() -> registry.get("ALPHA"));
@@ -94,8 +109,12 @@ class DataSourceRegistryTest {
 
     @Test
     void destroyClosesAllDataSources() throws Exception {
-        properties.getInfoSources().put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true));
-        properties.getInfoSources().put("beta", new InfoSourceProperties(offlineConfig("beta"), true));
+        properties
+                .getInfoSources()
+                .put("alpha", new InfoSourceProperties(offlineConfig("alpha"), true, Duration.ofHours(1)));
+        properties
+                .getInfoSources()
+                .put("beta", new InfoSourceProperties(offlineConfig("beta"), true, Duration.ofHours(1)));
         registry = new DataSourceRegistry(properties);
         HikariDataSource alpha = registry.get("alpha");
         HikariDataSource beta = registry.get("beta");
