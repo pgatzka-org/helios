@@ -21,14 +21,18 @@ public class SchemaInfoService extends DataWriteService<SchemaInfoRecord, Schema
     protected void create(SchemaInfoDWO object, SchemaInfoRecord record) {
         record.setName(object.name());
         record.setInfoSourceId(object.infoSourceId());
+        record.setTimestamp(object.timestamp());
     }
 
     @Override
-    protected void update(SchemaInfoDWO object, SchemaInfoRecord record) {}
+    protected void update(SchemaInfoDWO object, SchemaInfoRecord record) {
+        record.setTimestamp(object.timestamp());
+    }
 
     @Override
     protected SchemaInfoDRO toDRO(SchemaInfoRecord record) {
-        return new SchemaInfoDRO(record.getId(), record.getKey(), record.getName(), record.getInfoSourceId());
+        return new SchemaInfoDRO(
+                record.getId(), record.getKey(), record.getName(), record.getInfoSourceId(), record.getTimestamp());
     }
 
     public Optional<SchemaInfoDRO> findByInfoSourceIdAndName(long infoSourceId, String name) {

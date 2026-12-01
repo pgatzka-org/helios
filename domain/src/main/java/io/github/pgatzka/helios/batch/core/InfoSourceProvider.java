@@ -13,13 +13,13 @@ public interface InfoSourceProvider {
     @NonNull String getDriverClassName();
 
     default Step createStep(InfoSourceDRO infoSource, JobRepository jobRepository) {
-        return new StepBuilder("name", jobRepository)
+        return new StepBuilder("loadStep-" + infoSource.name(), jobRepository)
                 .flow(createFlow(infoSource))
                 .build();
     }
 
     default Flow createFlow(InfoSourceDRO infoSource) {
-        return buildFlow(new FlowBuilder<>("name"), infoSource);
+        return buildFlow(new FlowBuilder<>("loadFlow-" + infoSource.name()), infoSource);
     }
 
     Flow buildFlow(FlowBuilder<Flow> builder, InfoSourceDRO infoSource);

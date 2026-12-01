@@ -13,8 +13,10 @@ public class DataSourceRegistry implements DisposableBean {
     private final Map<String, HikariDataSource> dataSources = new LinkedHashMap<>();
 
     DataSourceRegistry(HeliosProperties properties) {
-        properties.getInfoSources().forEach((name, config) -> {
-            dataSources.put(name, new HikariDataSource(config));
+        properties.getInfoSources().forEach((name, infoSourceProperties) -> {
+            if (infoSourceProperties.active()) {
+                dataSources.put(name, new HikariDataSource(infoSourceProperties.config()));
+            }
         });
     }
 

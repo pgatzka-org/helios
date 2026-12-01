@@ -1,6 +1,5 @@
 package io.github.pgatzka.helios.batch.tasklet;
 
-import com.zaxxer.hikari.HikariConfig;
 import io.github.pgatzka.helios.domain.dro.InfoSourceDRO;
 import io.github.pgatzka.helios.domain.dwo.InfoSourceDWO;
 import io.github.pgatzka.helios.domain.service.InfoSourceService;
@@ -33,7 +32,7 @@ public class InfoSourceSyncTasklet implements Tasklet {
         log.info("Syncing info sources");
 
         Map<String, Boolean> desired = properties.getInfoSources().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> isActive(e.getValue())));
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().active()));
 
         Map<String, InfoSourceDRO> existing = infoSourceService.findAll().stream()
                 .collect(Collectors.toMap(InfoSourceDRO::name, Function.identity()));
@@ -56,10 +55,6 @@ public class InfoSourceSyncTasklet implements Tasklet {
             infoSourceService.upsert(new InfoSourceDWO(null, null, name, active));
         });
         return RepeatStatus.FINISHED;
-    }
-
-    private static boolean isActive(HikariConfig source) {
-        return Boolean.parseBoolean(source.getDataSourceProperties().getProperty("active", "false"));
     }
 
     private static String label(boolean active) {

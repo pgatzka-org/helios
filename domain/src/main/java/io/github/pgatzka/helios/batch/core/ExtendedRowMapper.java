@@ -14,7 +14,8 @@ public abstract class ExtendedRowMapper<R> implements RowMapper<R> {
     }
 
     protected @Nullable Boolean getBoolean(@NonNull String column, @NonNull ResultSet rs) throws SQLException {
-        return rs.getBoolean(column);
+        boolean value = rs.getBoolean(column);
+        return rs.wasNull() ? null : value;
     }
 
     protected @Nullable Integer getInteger(@NonNull String column, @NonNull ResultSet rs) throws SQLException {

@@ -8,6 +8,7 @@ CREATE TABLE column_info
     nullable      boolean      not null,
     precision     integer,
     length        integer,
+    timestamp      timestamp    not null,
     CONSTRAINT pk_column_info__id PRIMARY KEY (id),
     CONSTRAINT uk_column_info__key UNIQUE (key),
     constraint uk_column_info__table_info_id__name unique (table_info_id, name),

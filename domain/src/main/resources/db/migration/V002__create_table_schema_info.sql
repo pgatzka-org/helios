@@ -4,6 +4,7 @@ CREATE TABLE schema_info
     key            UUID         NOT NULL DEFAULT uuidv7(),
     name           VARCHAR(255) NOT NULL,
     info_source_id BIGINT       NOT NULL,
+    timestamp      timestamp    not null,
     CONSTRAINT pk_schema_info__id PRIMARY KEY (id),
     CONSTRAINT uk_schema_info__key UNIQUE (key),
     CONSTRAINT uk_schema_info__info_source_id__name UNIQUE (info_source_id, name),

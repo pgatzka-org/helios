@@ -22,14 +22,18 @@ public class TableInfoService extends DataWriteService<TableInfoRecord, TableInf
     protected void create(TableInfoDWO object, TableInfoRecord record) {
         record.setName(object.name());
         record.setSchemaInfoId(object.schemaInfoId());
+        record.setTimestamp(object.timestamp());
     }
 
     @Override
-    protected void update(TableInfoDWO object, TableInfoRecord record) {}
+    protected void update(TableInfoDWO object, TableInfoRecord record) {
+        record.setTimestamp(object.timestamp());
+    }
 
     @Override
     protected TableInfoDRO toDRO(TableInfoRecord record) {
-        return new TableInfoDRO(record.getId(), record.getKey(), record.getName(), record.getSchemaInfoId());
+        return new TableInfoDRO(
+                record.getId(), record.getKey(), record.getName(), record.getSchemaInfoId(), record.getTimestamp());
     }
 
     public Optional<TableInfoDRO> findBySchemaInfoIdAndName(long schemaInfoId, @NonNull String name) {

@@ -26,6 +26,7 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
         record.setNullable(object.nullable());
         record.setPrecision(object.precision());
         record.setLength(object.length());
+        record.setTimestamp(object.timestamp());
     }
 
     @Override
@@ -34,6 +35,7 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
         record.setNullable(object.nullable());
         record.setPrecision(object.precision());
         record.setLength(object.length());
+        record.setTimestamp(object.timestamp());
     }
 
     @Override
@@ -46,7 +48,8 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
                 record.getType(),
                 record.getNullable(),
                 record.getPrecision(),
-                record.getLength());
+                record.getLength(),
+                record.getTimestamp());
     }
 
     public Optional<ColumnInfoDRO> findByTableInfoIdAndName(long tableInfoId, @NonNull String name) {

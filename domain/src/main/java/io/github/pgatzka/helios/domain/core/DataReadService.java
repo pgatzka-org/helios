@@ -20,10 +20,8 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
 
     protected final Field<Long> idField;
 
-    public DataReadService(DSLContext dsl, Table<R> table) {
-        this.dsl = dsl;
-        this.table = table;
-        this.idField = Objects.requireNonNull(table.field("id", Long.class), "Could not find the default id field");
+    protected DataReadService(DSLContext dsl, Table<R> table) {
+        this(dsl, table, Objects.requireNonNull(table.field("id", Long.class), "Could not find the default id field"));
     }
 
     public int count(Condition... conditions) {

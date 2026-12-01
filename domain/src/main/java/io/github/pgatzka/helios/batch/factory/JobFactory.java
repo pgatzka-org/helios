@@ -5,6 +5,7 @@ import io.github.pgatzka.helios.DataSourceRegistry;
 import io.github.pgatzka.helios.batch.core.InfoSourceProvider;
 import io.github.pgatzka.helios.batch.decider.ActiveInfoSourcePresentDecider;
 import io.github.pgatzka.helios.domain.service.InfoSourceService;
+import io.github.pgatzka.helios.exception.DomainException;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -12,7 +13,6 @@ import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.builder.FlowBuilder;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.job.flow.Flow;
-import org.springframework.batch.core.job.parameters.RunIdIncrementer;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
 import org.springframework.context.annotation.Configuration;
@@ -36,7 +36,6 @@ public class JobFactory {
 
     public Job loadJob() {
         return new JobBuilder("loadJob", jobRepository)
-                .incrementer(new RunIdIncrementer())
                 .start(infoSourceSyncStep)
                 .next(activeInfoSourcePresentDecider)
                 .on("CONTINUE")
@@ -58,6 +57,11 @@ public class JobFactory {
             }
 
             HikariDataSource dataSource = dataSourceRegistry.get(infoSource.name());
+
+            if (dataSource.getDriverClassName() == null) {
+                throw new DomainException("info source '" + infoSource.name() + "' is missing driver-class-name");
+            }
+
             InfoSourceProvider infoSourceProvider = providers.stream()
                     .filter(provider -> provider.getDriverClassName().equals(dataSource.getDriverClassName()))
                     .reduce((_, _) -> {

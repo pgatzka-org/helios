@@ -1,6 +1,7 @@
 package io.github.pgatzka.helios.domain.dro;
 
 import io.github.pgatzka.helios.domain.core.DataReadObject;
+import java.time.LocalDateTime;
 import java.util.UUID;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -13,5 +14,6 @@ public record ColumnInfoDRO(
         @NonNull String type,
         boolean nullable,
         @Nullable Integer precision,
-        @Nullable Integer length)
+        @Nullable Integer length,
+        @NonNull LocalDateTime timestamp)
         implements DataReadObject {}
